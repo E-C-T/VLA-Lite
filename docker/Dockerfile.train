@@ -1,0 +1,18 @@
+FROM nvcr.io/nvidia/pytorch:25.04-py3
+
+# Minimal OS deps
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    vim \
+    sudo \
+    tmux \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv 
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
+
+# Set workdir
+WORKDIR /workspace/vla-lite
+
+# Default to an interactive shell
+CMD ["/bin/bash"]

@@ -1,0 +1,31 @@
+mode: bimanual
+
+# Cameras / vision
+cameras: [left_wrist_cam, chest_cam, right_wrist_cam]
+num_cameras: 3
+frames: 1
+image_size: 224
+
+# State/action dims
+# 2*(7 DoF arm + 1 DoF gripper) = 16
+action_dim: 16
+
+# Per-arm proprio: q(8) + dq(6) = 14  => bimanual 28
+proprio_dim: 28
+
+# chunking
+action_horizon: 16   # Ta
+exec_horizon: 8      # Te
+
+# Semantics
+action_representation: delta_q   # model outputs Δq
+
+# Model
+cond_dim: 512
+flow_steps: 6
+train_time_samples: 4
+
+backbone:
+  type: openclip     # openclip | dummy
+  model_name: ViT-B-16
+  pretrained: laion2b_s34b_b88k
