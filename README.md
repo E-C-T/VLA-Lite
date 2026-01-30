@@ -1,6 +1,6 @@
-# vla-lite - Minimal Vision-Language-Action (VLA) skeleton
+# VLA-Lite - Minimal Vision-Language-Action (VLA) skeleton
 
-`vla-lite` is a small training-ready Vision–Language–Action (VLA) policy skeleton for robotic manipulation.
+`VLA-Lite` is a small training-ready Vision–Language–Action (VLA) policy skeleton for robotic manipulation.
 
 - **Inputs:** multi-camera images, proprio, language instruction
 - **Outputs:** continuous **action chunk** of joint increments (Δq) with **predict horizon** `Ta` and **execute horizon** `Te`
